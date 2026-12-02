@@ -27,6 +27,12 @@ const projects = [
     url: "https://smart-document-reader.deagabriella9.workers.dev/login",
     description: "Aplikasi Document OCR yang memanfaatkan LLM Open Router Qwen untuk mengekstrak dan menganalisis teks dari dokumen secara cerdas dan akurat.",
     tech: ["Open Router", "Qwen LLM", "OCR", "Cloudflare Workers"],
+  },
+  {
+    title: "Routely",
+    url: "https://doramidoranobi.github.io/routely-web/",
+    description: "Aplikasi Android & landing page perencanaan rute lari dan bersepeda dengan fitur Route Safety Indicator, Smart Circular Routes, serta deteksi minimarket terdekat berbasis OpenStreetMap.",
+    tech: ["Kotlin & Jetpack Compose", "MapLibre GL", "OpenStreetMap", "OpenRouteService"],
   }
 ];
 
