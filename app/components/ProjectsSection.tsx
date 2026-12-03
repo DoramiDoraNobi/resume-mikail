@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { ArrowUpRight, Browser, Code, ShieldCheck, GithubLogo, CheckCircle, GameController, Cube } from "@phosphor-icons/react";
 
 const projects = [
@@ -36,11 +37,23 @@ const projects = [
   }
 ];
 
-const personalProjects = [
+interface PersonalProject {
+  title: string;
+  url: string;
+  icon: "shield" | "game";
+  badge: string;
+  cta: string;
+  previewImage?: string;
+  description: string;
+  tech: string[];
+  features: string[];
+}
+
+const personalProjects: PersonalProject[] = [
   {
     title: "Decarabian",
     url: "https://github.com/DoramiDoraNobi/decarabian",
-    icon: "shield" as const,
+    icon: "shield",
     badge: "Open Source",
     cta: "Lihat di GitHub",
     description: "AI Security Gateway & Secret Vault — proxy transparan untuk AI Agent. Alih-alih memberikan API key asli ke LLM, Decarabian menyimpannya di encrypted vault (AES-256), mengelola permission per-agent, dan mencatat setiap transaksi secara otomatis.",
@@ -55,9 +68,10 @@ const personalProjects = [
   {
     title: "Little Paws: Home & Garden",
     url: "https://little-paws-five.vercel.app/",
-    icon: "game" as const,
+    icon: "game",
     badge: "3D Web Game",
     cta: "Mainkan Game",
+    previewImage: "/little-paws-preview.jpg",
     description: "Cozy Lo-Fi Bedroom pet simulator bergaya HD Pixel Art Isometric 3D — habiskan waktu santai bersama kucing Mochi di kamar & area spa dengan jendela yang mengikuti waktu lokal secara real-time.",
     tech: ["Three.js", "Canvas 2D", "WebGL", "HD Pixel Art"],
     features: [
@@ -231,6 +245,20 @@ export default function ProjectsSection() {
                       {project.badge}
                     </span>
                   </div>
+
+                  {/* Preview Image (optional) */}
+                  {project.previewImage && (
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 mb-8">
+                      <Image
+                        src={project.previewImage}
+                        alt={`Preview ${project.title}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 600px"
+                        className="object-cover transition-transform duration-700 ease-fluid group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/60 via-transparent to-transparent pointer-events-none" />
+                    </div>
+                  )}
 
                   {/* Title & Description */}
                   <h3 className="text-2xl md:text-3xl font-medium text-zinc-100 mb-4 tracking-tight">
