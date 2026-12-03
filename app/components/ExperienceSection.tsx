@@ -10,17 +10,26 @@ const experiences = [
     status: "Selesai",
     role: "Web Developer Intern",
     company: "Trilogika Edutama",
-    description: "Membangun dan mengembangkan sistem informasi serta platform pembelajaran berbasis web. Berpartisipasi aktif dalam perancangan, implementasi, dan pemeliharaan sistem — dari merombak total website utama, membangun LMS dari nol, hingga pembuatan web LSP.",
-    tags: ["Laravel", "Livewire", "Full Stack"]
+    description: "Mengembangkan ulang website Training Center menggunakan Laravel, membangun platform Learning Management System (LMS) dari nol dengan Laravel Livewire (fitur Course, Lesson, Quiz, User Management, dan Certificate), serta mengembangkan sistem pendaftaran LSP mulai dari APL 1, APL 2, hingga AK 2 bersama tim kecil.",
+    tags: ["Laravel", "Livewire", "MySQL", "REST API"]
   },
   {
     type: "education",
     date: "Ags 2021 — Ags 2025",
-    status: "Lulus",
+    status: "IPK 3.64",
     role: "S1 Sistem Informasi",
     company: "Universitas Amikom Yogyakarta",
-    description: "Mempelajari rekayasa perangkat lunak, analisis sistem informasi, dan manajemen basis data dengan fokus pada pemecahan masalah dan penciptaan solusi teknologi inovatif.",
-    tags: ["Software Engineering", "Database", "Sistem Informasi"]
+    description: "Menyelesaikan studi S1 Sistem Informasi dengan IPK 3.64. Mendalami rekayasa perangkat lunak, pemrograman berorientasi objek (OOP), analisis sistem, serta perancangan basis data.",
+    tags: ["Software Engineering", "Database Design", "Sistem Informasi"]
+  },
+  {
+    type: "education",
+    date: "2019 — 2021",
+    status: "Lulus",
+    role: "Rekayasa Perangkat Lunak (RPL)",
+    company: "SMKN 1 Bantul",
+    description: "Membangun fondasi pemrograman web, logika algoritma, pengembangan aplikasi CRUD, dan manajemen basis data relasional.",
+    tags: ["PHP", "HTML5 & CSS3", "MySQL"]
   }
 ];
 

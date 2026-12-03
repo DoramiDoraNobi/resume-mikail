@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight, Browser, Code, ShieldCheck, GithubLogo, CheckCircle, GameController, Cube } from "@phosphor-icons/react";
+import { ArrowUpRight, ArrowRight, Browser, Code, ShieldCheck, GithubLogo, CheckCircle, GameController, Cube, LockKey, Robot, Key } from "@phosphor-icons/react";
 
 const projects = [
   {
@@ -13,14 +13,14 @@ const projects = [
   },
   {
     title: "Learning Management System",
-    url: "http://lms.trilogikaedutama.id/",
-    description: "Membangun platform LMS secara menyeluruh dari nol menggunakan Livewire. Sistem ini menangani manajemen kursus, pendaftaran siswa, dan interaksi pembelajaran secara real-time.",
-    tech: ["Laravel Livewire", "Alpine.js", "Tailwind CSS"],
+    url: "https://lms.trilogikaedutama.id/",
+    description: "Membangun platform LMS dari nol menggunakan Laravel Livewire dan MySQL, lengkap dengan modul Course, Lesson, Quiz online, User Management, pembuatan sertifikat otomatis, serta dashboard monitoring progres peserta.",
+    tech: ["Laravel Livewire", "Alpine.js", "Tailwind CSS", "MySQL"],
   },
   {
     title: "LSP Documentation Web",
     url: "https://lsp.trilogikaedutama.id/",
-    description: "Membangun sistem informasi berbasis web untuk Lembaga Sertifikasi Profesi (LSP) guna mempermudah proses dokumentasi, pendaftaran asesmen, dan pelaporan yang terpusat.",
+    description: "Mendigitalisasi alur pendaftaran sertifikasi profesi (LSP) mulai dari formulir APL 1, APL 2, hingga AK 2 beserta manajemen peserta, pelacakan progres sertifikasi, dan pelaporan administrasi terpusat.",
     tech: ["Laravel", "Bootstrap", "MySQL"],
   },
   {
@@ -246,8 +246,8 @@ export default function ProjectsSection() {
                     </span>
                   </div>
 
-                  {/* Preview Image (optional) */}
-                  {project.previewImage && (
+                  {/* Visual Preview (Image or Architecture Diagram) */}
+                  {project.previewImage ? (
                     <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 mb-8">
                       <Image
                         src={project.previewImage}
@@ -257,6 +257,55 @@ export default function ProjectsSection() {
                         className="object-cover transition-transform duration-700 ease-fluid group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/60 via-transparent to-transparent pointer-events-none" />
+                    </div>
+                  ) : (
+                    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 mb-8 p-4 md:p-5 flex flex-col justify-between">
+                      {/* Subtle emerald ambient glow */}
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(16,185,129,0.12),transparent_65%)] pointer-events-none" />
+
+                      {/* Mini Proxy Top Bar */}
+                      <div className="relative z-10 flex items-center justify-between border-b border-white/5 pb-3">
+                        <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
+                          <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                          <span>decarabian-gateway</span>
+                        </div>
+                        <span className="rounded-md bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 text-[10px] font-mono text-emerald-400">
+                          AES-256 VAULT
+                        </span>
+                      </div>
+
+                      {/* 3-Node Security Flow */}
+                      <div className="relative z-10 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 my-auto">
+                        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5 md:p-3 text-center">
+                          <Robot size={20} weight="duotone" className="text-zinc-300 mx-auto mb-1" />
+                          <div className="text-[11px] font-semibold text-zinc-200">AI Agent</div>
+                          <div className="text-[9px] font-mono text-zinc-500 truncate">ag_scoped_token</div>
+                        </div>
+
+                        <ArrowRight size={14} className="text-emerald-500/70 flex-shrink-0" />
+
+                        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2.5 md:p-3 text-center">
+                          <LockKey size={20} weight="duotone" className="text-emerald-400 mx-auto mb-1" />
+                          <div className="text-[11px] font-semibold text-emerald-300">Secret Vault</div>
+                          <div className="text-[9px] font-mono text-emerald-400/80 truncate">Policy &amp; Audit</div>
+                        </div>
+
+                        <ArrowRight size={14} className="text-emerald-500/70 flex-shrink-0" />
+
+                        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5 md:p-3 text-center">
+                          <Key size={20} weight="duotone" className="text-zinc-300 mx-auto mb-1" />
+                          <div className="text-[11px] font-semibold text-zinc-200">Target API</div>
+                          <div className="text-[9px] font-mono text-zinc-500 truncate">Header Injected</div>
+                        </div>
+                      </div>
+
+                      {/* Mini Audit Log Line */}
+                      <div className="relative z-10 rounded-lg bg-black/60 border border-white/5 px-3 py-1.5 font-mono text-[10px] text-zinc-400 flex items-center justify-between gap-2">
+                        <span className="truncate">
+                          <span className="text-emerald-400">200 OK</span> · POST /proxy/tools/openai · key masked
+                        </span>
+                        <span className="text-zinc-600 flex-shrink-0">audit.log</span>
+                      </div>
                     </div>
                   )}
 

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowUpRight, GithubLogo, LinkedinLogo, EnvelopeSimple } from "@phosphor-icons/react";
+import { ArrowUpRight, GithubLogo, LinkedinLogo, EnvelopeSimple, DownloadSimple } from "@phosphor-icons/react";
 
 const STAGGER_DELAY = 0.1;
 
@@ -62,18 +62,29 @@ export default function HeroSection() {
           </motion.h1>
 
           <motion.p variants={itemVariants} className="text-base md:text-lg text-zinc-400 leading-relaxed max-w-[50ch] mb-12">
-            Halo, nama saya Mikail Yuddha Wibowo. Seorang Full Stack Developer yang berfokus membangun pengalaman web berkinerja tinggi dengan detail piksel sempurna dan transisi yang *fluid*.
+            Halo, nama saya Mikail Yuddha Wibowo. Seorang Full Stack Developer yang berfokus membangun pengalaman web berkinerja tinggi dengan detail piksel sempurna dan transisi yang <em className="italic text-zinc-300">fluid</em>.
           </motion.p>
 
           {/* Magnetic CTA Action */}
-          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row flex-wrap items-center gap-4 w-full sm:w-auto">
             <a 
               href="#contact" 
-              className="group relative inline-flex w-full sm:w-auto items-center gap-4 rounded-full bg-zinc-100 pl-6 pr-2 py-2 text-sm font-semibold text-zinc-950 transition-all ease-fluid duration-500 active:scale-[0.98] hover:bg-white"
+              className="group relative inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-4 rounded-full bg-zinc-100 pl-6 pr-2 py-2 text-sm font-semibold text-zinc-950 transition-all ease-fluid duration-500 active:scale-[0.98] hover:bg-white"
             >
               Hubungi Saya
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900/10 transition-transform duration-500 ease-fluid group-hover:bg-zinc-900/20 group-hover:scale-105 group-hover:translate-x-1 group-hover:-translate-y-[1px]">
                 <ArrowUpRight weight="bold" className="text-zinc-950" />
+              </span>
+            </a>
+
+            <a
+              href="/CV-Mikail-Yuddha-Wibowo.pdf"
+              download="CV-Mikail-Yuddha-Wibowo.pdf"
+              className="group relative inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-4 rounded-full bg-zinc-900 border border-white/10 pl-6 pr-2 py-2 text-sm font-semibold text-zinc-100 transition-all ease-fluid duration-500 hover:bg-zinc-800 hover:border-emerald-500/30 active:scale-[0.98]"
+            >
+              Download CV
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400 transition-transform duration-500 ease-fluid group-hover:bg-emerald-500 group-hover:text-zinc-950 group-hover:scale-105">
+                <DownloadSimple weight="bold" />
               </span>
             </a>
 

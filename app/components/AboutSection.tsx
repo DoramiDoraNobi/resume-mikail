@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Terminal, Database, Palette, RocketLaunch, Code, Cube } from "@phosphor-icons/react";
+import { Terminal, Database, Palette, Code } from "@phosphor-icons/react";
 
 const bentoVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -28,7 +28,7 @@ export default function AboutSection() {
         </motion.div>
 
         {/* Asymmetrical Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 auto-rows-[280px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 md:auto-rows-[minmax(280px,auto)]">
           
           {/* Main Bio - Spans 2 cols, 2 rows on large screens */}
           <motion.div 
@@ -44,7 +44,7 @@ export default function AboutSection() {
               </div>
               <h3 className="text-2xl md:text-3xl font-medium text-zinc-100 mb-6">Tentang Saya</h3>
               <p className="text-zinc-400 leading-relaxed md:text-lg">
-                Saya percaya bahwa kode bukan sekadar instruksi untuk mesin, melainkan jembatan antara masalah kompleks dan solusi elegan. Dengan latar belakang kuat di pengembangan Full Stack, saya memadukan logika rekayasa perangkat lunak dengan kepekaan desain visual (design engineering) untuk menciptakan produk yang tidak hanya berfungsi optimal, tetapi juga terasa "hidup".
+                Saya percaya bahwa kode bukan sekadar instruksi untuk mesin, melainkan jembatan antara masalah kompleks dan solusi elegan. Dengan latar belakang kuat di pengembangan Full Stack, saya memadukan logika rekayasa perangkat lunak dengan kepekaan desain visual (design engineering) untuk menciptakan produk yang tidak hanya berfungsi optimal, tetapi juga terasa &ldquo;hidup&rdquo;.
               </p>
             </div>
           </motion.div>
@@ -63,9 +63,9 @@ export default function AboutSection() {
                 <Code className="text-emerald-400" size={24} />
                 Tech Stack Utama
               </h3>
-              <div className="flex flex-wrap gap-3">
-                {["Next.js", "React", "TypeScript", "Tailwind CSS", "Laravel", "Livewire", "CodeIgniter", "Node.js", "PostgreSQL", "Prisma", "Framer Motion"].map((tech) => (
-                  <span key={tech} className="px-4 py-2 rounded-full border border-white/5 bg-white/5 text-sm text-zinc-300 font-medium tracking-wide">
+              <div className="flex flex-wrap gap-2.5">
+                {["Laravel", "Livewire", "CodeIgniter 3", "PHP", "Next.js", "TypeScript", "Node.js", "Express.js", "Tailwind CSS", "MySQL", "PostgreSQL", "Three.js"].map((tech) => (
+                  <span key={tech} className="px-3.5 py-1.5 rounded-full border border-white/5 bg-white/5 text-xs md:text-sm text-zinc-300 font-medium tracking-wide">
                     {tech}
                   </span>
                 ))}
@@ -104,7 +104,7 @@ export default function AboutSection() {
               <Database size={32} className="text-zinc-100 mb-4" />
               <div>
                 <h3 className="text-lg font-medium text-zinc-100 mb-2">Backend & Database</h3>
-                <p className="text-sm text-zinc-400">Merancang arsitektur data yang skalabel dan API yang *resilient*.</p>
+                <p className="text-sm text-zinc-400">Merancang arsitektur data yang skalabel dan REST API yang <em className="italic text-zinc-300">resilient</em>.</p>
               </div>
             </div>
           </motion.div>

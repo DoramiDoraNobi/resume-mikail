@@ -9,8 +9,25 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Mikail — Full Stack Developer",
-  description: "Portfolio of Mikail Yuddha Wibowo, a Full Stack Developer building modern, resilient digital experiences.",
+  metadataBase: new URL("https://resume-mikail.vercel.app"),
+  title: "Mikail Yuddha Wibowo — Full Stack Developer",
+  description:
+    "Portofolio Mikail Yuddha Wibowo, Full Stack Developer (Laravel, Livewire, Next.js, TypeScript) yang berpengalaman membangun LMS, web Training Center, sistem LSP, dan proyek eksperimental AI & 3D.",
+  openGraph: {
+    title: "Mikail Yuddha Wibowo — Full Stack Developer",
+    description:
+      "Portofolio & CV Mikail Yuddha Wibowo — Laravel, Livewire, Next.js, TypeScript, MySQL, dan proyek personal AI & 3D.",
+    url: "https://resume-mikail.vercel.app",
+    siteName: "Mikail Yuddha Wibowo Portfolio",
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mikail Yuddha Wibowo — Full Stack Developer",
+    description:
+      "Portofolio & CV Mikail Yuddha Wibowo — Laravel, Livewire, Next.js, TypeScript, dan proyek personal.",
+  },
 };
 
 export default function RootLayout({
