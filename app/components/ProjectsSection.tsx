@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Browser, Code, ShieldCheck, GithubLogo, CheckCircle } from "@phosphor-icons/react";
+import { ArrowUpRight, Browser, Code, ShieldCheck, GithubLogo, CheckCircle, GameController, Cube } from "@phosphor-icons/react";
 
 const projects = [
   {
@@ -40,6 +40,9 @@ const personalProjects = [
   {
     title: "Decarabian",
     url: "https://github.com/DoramiDoraNobi/decarabian",
+    icon: "shield" as const,
+    badge: "Open Source",
+    cta: "Lihat di GitHub",
     description: "AI Security Gateway & Secret Vault — proxy transparan untuk AI Agent. Alih-alih memberikan API key asli ke LLM, Decarabian menyimpannya di encrypted vault (AES-256), mengelola permission per-agent, dan mencatat setiap transaksi secara otomatis.",
     tech: ["Next.js", "TypeScript", "AES-256 Encryption", "REST API Proxy"],
     features: [
@@ -47,6 +50,21 @@ const personalProjects = [
       "Granular permission system per AI Agent",
       "Dynamic URL routing untuk reusable API tool definitions",
       "Full audit log untuk setiap request yang diproses",
+    ],
+  },
+  {
+    title: "Little Paws: Home & Garden",
+    url: "https://little-paws-five.vercel.app/",
+    icon: "game" as const,
+    badge: "3D Web Game",
+    cta: "Mainkan Game",
+    description: "Cozy Lo-Fi Bedroom pet simulator bergaya HD Pixel Art Isometric 3D — habiskan waktu santai bersama kucing Mochi di kamar & area spa dengan jendela yang mengikuti waktu lokal secara real-time.",
+    tech: ["Three.js", "Canvas 2D", "WebGL", "HD Pixel Art"],
+    features: [
+      "Diorama kamar tidur & spa isometrik 3D interaktif berbasis Three.js",
+      "Grafis pixel art & HUD tajam yang dirender dengan Canvas 2D",
+      "Suasana jendela real-time yang berubah mengikuti jam lokal",
+      "Simulasi merawat Mochi (makan, energi, mandi) dengan lo-fi beats",
     ],
   },
 ];
@@ -174,11 +192,11 @@ export default function ProjectsSection() {
             <div className="h-[1px] w-full max-w-sm bg-gradient-to-r from-emerald-500/50 to-transparent mt-6" />
           </div>
           <p className="text-zinc-400 max-w-md text-lg leading-relaxed">
-            Open-source project yang saya bangun untuk menyelesaikan masalah nyata di dunia AI & keamanan.
+            Proyek personal dan eksperimen yang saya bangun, mulai dari sistem keamanan AI hingga game interaktif 3D.
           </p>
         </motion.div>
 
-        <div className="flex flex-col gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {personalProjects.map((project, index) => (
             <motion.a
               key={index}
@@ -189,20 +207,28 @@ export default function ProjectsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] as const }}
-              className="group relative block w-full max-w-3xl mx-auto"
+              className="group relative flex h-full w-full"
             >
               {/* Card shell using Doppelrand style */}
-              <div className="doppelrand-shell transition-all duration-700 group-hover:scale-[1.01] group-hover:ring-emerald-500/20">
-                <div className="doppelrand-core p-8 md:p-10">
+              <div className="doppelrand-shell flex w-full transition-all duration-700 group-hover:scale-[1.01] group-hover:ring-emerald-500/20">
+                <div className="doppelrand-core flex w-full flex-col p-8 md:p-10">
 
                   {/* Card Header: Icon + Badge */}
                   <div className="flex items-center justify-between mb-8">
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                      <ShieldCheck size={28} weight="duotone" />
+                      {project.icon === "game" ? (
+                        <GameController size={28} weight="duotone" />
+                      ) : (
+                        <ShieldCheck size={28} weight="duotone" />
+                      )}
                     </div>
                     <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs text-zinc-300 font-medium tracking-wide">
-                      <GithubLogo size={14} weight="bold" />
-                      Open Source
+                      {project.icon === "game" ? (
+                        <Cube size={14} weight="bold" />
+                      ) : (
+                        <GithubLogo size={14} weight="bold" />
+                      )}
+                      {project.badge}
                     </span>
                   </div>
 
@@ -235,8 +261,8 @@ export default function ProjectsSection() {
                   </div>
 
                   {/* Footer CTA */}
-                  <div className="inline-flex items-center gap-4 rounded-full bg-zinc-900 border border-white/10 pl-6 pr-2 py-2 text-sm font-semibold text-zinc-100 transition-all ease-fluid duration-500 group-hover:bg-zinc-800 group-hover:border-emerald-500/30">
-                    Lihat di GitHub
+                  <div className="mt-auto self-start inline-flex items-center gap-4 rounded-full bg-zinc-900 border border-white/10 pl-6 pr-2 py-2 text-sm font-semibold text-zinc-100 transition-all ease-fluid duration-500 group-hover:bg-zinc-800 group-hover:border-emerald-500/30">
+                    {project.cta}
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400 transition-transform duration-500 ease-fluid group-hover:bg-emerald-500 group-hover:text-zinc-950 group-hover:scale-105 group-hover:translate-x-1 group-hover:-translate-y-[1px]">
                       <ArrowUpRight weight="bold" />
                     </span>
